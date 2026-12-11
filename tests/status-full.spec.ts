@@ -52,12 +52,12 @@ test.describe('Status Page — Full UI', () => {
     expect(errors.filter(e => !e.includes('favicon'))).toHaveLength(0);
   });
 
-  test('last updated timestamp is recent (< 10 min)', async ({ request }) => {
+  test('last updated timestamp is recent (< 90 min)', async ({ request }) => {
     const res = await request.get('/status.json');
     const body = await res.json();
     const updated = new Date(body.updated_at).getTime();
     const now = Date.now();
     const diffMin = (now - updated) / 1000 / 60;
-    expect(diffMin).toBeLessThan(90); // GitHub Actions cron can delay up to ~75 min on free tier
+    expect(diffMin).toBeLessThan(90); // status-check runs every 10 min
   });
 });
