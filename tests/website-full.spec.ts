@@ -22,7 +22,7 @@ test.describe('Website — Full UI', () => {
     const btn = page.getByRole('link', { name: /add to slack/i }).first();
     await expect(btn).toBeVisible();
     const href = await btn.getAttribute('href');
-    expect(href).toMatch(/slack\.com|api\.morgenruf\.dev/);
+    expect(href).toMatch(/slack\.com|(api|app)\.morgenruf\.dev/);
   });
 
   test('homepage — features section', async ({ page }) => {
